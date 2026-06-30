@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liam Turner — Hydrogen Energy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0c0d0f;
+    --charcoal:#171a1d;
+    --gold:#d9a91a;
+    --gold-bright:#f4c430;
+    --ice:#eef2f4;
+    --steel:#7c8a93;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--ice);
+    font-family:'IBM Plex Sans', Arial, sans-serif;
+    line-height:1.5;
+  }
+  @font-face{}
+  h1,h2,h3{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--white);}
+
+  /* utility */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(12,13,15,.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(217,169,26,.25);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-mark{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Oswald',sans-serif;letter-spacing:.05em;color:var(--white);font-weight:600;font-size:1rem;
+  }
+  .nav-mark .h2icon{width:20px;height:20px;flex-shrink:0;}
+  nav.links{display:flex;gap:28px;}
+  nav.links a{
+    color:var(--steel);text-decoration:none;font-size:.85rem;letter-spacing:.04em;
+    font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:500;
+    transition:color .2s;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:var(--gold-bright);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(8,9,10,.35) 0%, rgba(8,9,10,.55) 55%, rgba(8,9,10,.97) 100%),
+      url('assets/hero.png') center 30%/cover no-repeat;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero-content{
+    position:relative;width:100%;
+    padding:140px 32px 72px;
+    max-width:1180px;margin:0 auto;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--gold);color:var(--black);
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:.78rem;
+    letter-spacing:.18em;text-transform:uppercase;
+    padding:7px 16px;margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    max-width:880px;
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold-bright);
+  }
+  .hero p.lede{
+    margin-top:22px;max-width:620px;
+    font-size:1.08rem;color:#c7ced1;
+    font-family:'IBM Plex Sans',Arial,sans-serif;text-transform:none;
+  }
+  .hero-meta{
+    margin-top:40px;display:flex;flex-wrap:wrap;gap:36px;
+  }
+  .hero-meta .item{border-left:2px solid var(--gold);padding-left:14px;}
+  .hero-meta .item .label{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:.16em;color:var(--steel);text-transform:uppercase;}
+  .hero-meta .item .value{font-family:'Oswald',sans-serif;font-size:.95rem;color:var(--white);margin-top:2px;text-transform:uppercase;}
+
+  /* MISSION / SIGNATURE STRIP */
+  .mission{
+    background:var(--charcoal);
+    border-bottom:1px solid rgba(217,169,26,.18);
+    padding:96px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .mission-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;
+  }
+  .mission h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;color:var(--white);max-width:520px;}
+  .mission h2 .accent{color:var(--gold-bright);}
+  .mission p{margin-top:20px;color:#b9c0c4;max-width:520px;font-size:1.02rem;}
+
+  .molecule{
+    width:100%;max-width:420px;margin-left:auto;
+  }
+  .molecule svg{width:100%;height:auto;display:block;}
+
+  /* PORTFOLIO SECTION */
+  .portfolio{padding:110px 0 100px;background:var(--black);}
+  .section-head{margin-bottom:54px;max-width:680px;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-top:10px;}
+  .section-head p{color:#aeb6ba;margin-top:14px;font-size:1.02rem;}
+
+  .doc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .doc-card{
+    background:var(--charcoal);
+    border:1px solid rgba(217,169,26,.15);
+    border-top:3px solid var(--gold);
+    padding:30px 26px 26px;
+    display:flex;flex-direction:column;
+    min-height:230px;
+    position:relative;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .doc-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 18px 36px -18px rgba(217,169,26,.35);
+  }
+  .doc-index{
+    font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.18em;color:var(--gold);
+  }
+  .doc-card h3{
+    font-size:1.18rem;margin-top:14px;color:var(--white);text-transform:none;letter-spacing:0;font-weight:600;
+  }
+  .doc-card .doc-desc{
+    color:#9aa3a8;font-size:.92rem;margin-top:10px;flex:1;
+  }
+  .doc-card .doc-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);
+  }
+  .doc-type{
+    font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:.12em;color:var(--steel);text-transform:uppercase;
+  }
+  .doc-action{
+    font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold-bright);text-decoration:none;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .doc-action svg{width:13px;height:13px;}
+  .doc-card.placeholder{
+    border-top-color:var(--steel);
+  }
+  .doc-card.placeholder .doc-action{color:var(--steel);cursor:default;}
+  .doc-card.placeholder::after{
+    content:"AWAITING UPLOAD";
+    position:absolute;top:14px;right:18px;
+    font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:.14em;
+    color:var(--steel);
+  }
+
+  /* ABOUT / CREDENTIAL STRIP */
+  .credential{
+    background:var(--charcoal);
+    border-top:1px solid rgba(217,169,26,.18);
+    border-bottom:1px solid rgba(217,169,26,.18);
+    padding:64px 0;
+  }
+  .credential-row{
+    display:flex;align-items:center;gap:40px;flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .credential-person{display:flex;align-items:center;gap:20px;}
+  .credential-person .initials{
+    width:64px;height:64px;border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--gold-bright);font-weight:700;
+    flex-shrink:0;
+  }
+  .credential-person .name{font-family:'Oswald',sans-serif;color:var(--white);font-size:1.15rem;letter-spacing:.02em;text-transform:uppercase;}
+  .credential-person .role{color:var(--steel);font-size:.88rem;margin-top:3px;}
+  .credential-tags{display:flex;gap:14px;flex-wrap:wrap;}
+  .credential-tags span{
+    border:1px solid rgba(217,169,26,.4);color:#cdb15a;
+    font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 12px;
+  }
+
+  /* CONTACT */
+  .contact{padding:110px 0 130px;background:var(--black);}
+  .contact-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    border-top:1px solid rgba(217,169,26,.18);padding-top:64px;
+  }
+  .contact h2{font-size:clamp(1.7rem,3.2vw,2.3rem);}
+  .contact p{color:#aeb6ba;margin-top:16px;max-width:460px;}
+  .contact-link{
+    margin-top:28px;display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold-bright);text-decoration:none;
+    font-family:'Oswald',sans-serif;letter-spacing:.04em;font-size:1.05rem;font-weight:600;
+    border-bottom:1px solid transparent;
+  }
+  .contact-link:hover{border-bottom-color:var(--gold-bright);}
+  .contact-facts{display:flex;flex-direction:column;gap:18px;justify-content:center;}
+  .contact-facts .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:14px;}
+  .contact-facts .row .k{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.14em;color:var(--steel);text-transform:uppercase;}
+  .contact-facts .row .v{color:var(--ice);font-size:.95rem;}
+
+  footer{
+    background:var(--black);border-top:1px solid rgba(217,169,26,.18);
+    padding:28px 0;
+  }
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer p{color:var(--steel);font-size:.8rem;}
+
+  @media (max-width: 860px){
+    .mission-grid{grid-template-columns:1fr;}
+    .molecule{max-width:280px;margin:0 auto;}
+    .doc-grid{grid-template-columns:1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .hero-content{padding-top:120px;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">
+      <svg class="h2icon" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="12" r="5" stroke="#d9a91a" stroke-width="1.6"/><circle cx="17" cy="8" r="3" stroke="#d9a91a" stroke-width="1.6"/><line x1="11.5" y1="11" x2="14.3" y2="9.4" stroke="#d9a91a" stroke-width="1.6"/></svg>
+      Liam Turner
+    </div>
+    <nav class="links">
+      <a href="#mission">Mission</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Hydrogen &amp; Aerospace Energy Systems</span>
+    <h1>Democratising access to energy<br>with <em>the most abundant molecule<br>in the universe.</em></h1>
+    <p class="lede">A working portfolio of research, design, and applied engineering on liquid hydrogen storage, propulsion, and clean-energy infrastructure — built to make energy independence achievable everywhere, not just where it's cheap to build.</p>
+    <div class="hero-meta">
+      <div class="item"><div class="label">Focus</div><div class="value">Liquid Hydrogen Systems</div></div>
+      <div class="item"><div class="label">Domain</div><div class="value">Aerospace &amp; Energy</div></div>
+      <div class="item"><div class="label">Based</div><div class="value">Perth, Australia</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap mission-grid">
+    <div>
+      <span class="eyebrow">The Premise</span>
+      <h2 style="margin-top:14px;">Energy shouldn't be rationed by <span class="accent">geography</span> or <span class="accent">income</span>.</h2>
+      <p>Hydrogen is the most abundant element in the universe, and liquefying it turns a diffuse gas into a dense, transportable fuel — one that can power aircraft, heavy vehicles, and remote grids without the supply chains that lock energy access behind geography or wealth. The documents in this portfolio trace that work end to end: from storage and tank design, through propulsion integration, to the systems-level thinking required to deploy it at scale.</p>
+    </div>
+    <div class="molecule">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="150" cy="220" r="70" stroke="#d9a91a" stroke-width="2" opacity="0.5"/>
+        <circle cx="150" cy="220" r="34" fill="#171a1d" stroke="#d9a91a" stroke-width="2"/>
+        <text x="150" y="227" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="22" font-weight="600">H</text>
+        <circle cx="270" cy="140" r="46" stroke="#d9a91a" stroke-width="2" opacity="0.5"/>
+        <circle cx="270" cy="140" r="22" fill="#171a1d" stroke="#d9a91a" stroke-width="2"/>
+        <text x="270" y="146" text-anchor="middle" fill="#f4c430" font-family="Oswald, sans-serif" font-size="15" font-weight="600">H</text>
+        <line x1="180" y1="200" x2="250" y2="160" stroke="#d9a91a" stroke-width="2" opacity="0.6"/>
+        <circle cx="150" cy="220" r="4" fill="#f4c430"/>
+        <circle cx="270" cy="140" r="4" fill="#f4c430"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Portfolio Documents</span>
+      <h2>Selected work, for review</h2>
+      <p>Six documents from this body of work, prepared for employer review. Each card will link directly to the file once it's uploaded — replace the placeholders below with the actual document paths and titles when ready.</p>
+    </div>
+
+    <div class="doc-grid">
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 01</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 02</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 03</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 04</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 05</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+      <div class="doc-card placeholder">
+        <span class="doc-index">DOCUMENT 06</span>
+        <h3>Document Title Placeholder</h3>
+        <p class="doc-desc">Short one or two line description of what this document covers and why it's relevant goes here.</p>
+        <div class="doc-foot">
+          <span class="doc-type">PDF</span>
+          <a class="doc-action" href="#" aria-disabled="true">View &nbsp;→</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="credential" id="about">
+  <div class="wrap credential-row">
+    <div class="credential-person">
+      <div class="initials">LT</div>
+      <div>
+        <div class="name">Dr Liam Turner</div>
+        <div class="role">Hydrogen Energy &amp; Aerospace Systems</div>
+      </div>
+    </div>
+    <div class="credential-tags">
+      <span>Liquid Hydrogen Storage</span>
+      <span>Propulsion Integration</span>
+      <span>Energy Infrastructure</span>
+      <span>Curtin University</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div>
+        <span class="eyebrow">Get In Touch</span>
+        <h2 style="margin-top:14px;">Let's talk hydrogen.</h2>
+        <p>Open to roles and collaborations in hydrogen energy systems, aerospace propulsion, and clean infrastructure deployment.</p>
+        <a class="contact-link" href="mailto:Liam.turner@curtin.edu.au">Liam.turner@curtin.edu.au &nbsp;→</a>
+      </div>
+      <div class="contact-facts">
+        <div class="row"><span class="k">Email</span><span class="v">Liam.turner@curtin.edu.au</span></div>
+        <div class="row"><span class="k">Institution</span><span class="v">Curtin University</span></div>
+        <div class="row"><span class="k">Location</span><span class="v">Perth, Western Australia</span></div>
+        <div class="row"><span class="k">Available for</span><span class="v">Full-time / Consulting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Liam Turner — Hydrogen Energy Portfolio</p>
+    <p>Built to make abundant energy abundant for everyone.</p>
+  </div>
+</footer>
+
+</body>
+</html>
